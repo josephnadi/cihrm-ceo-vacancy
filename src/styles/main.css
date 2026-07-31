@@ -180,36 +180,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     gap: 12px;
 }
 
-.logo-icon {
-    width: 48px;
-    height: 48px;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.75rem;
-    letter-spacing: 0.5px;
-    border-radius: 8px;
-}
-
-.logo-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.logo-primary {
-    font-size: 0.75rem;
-    color: var(--light-gray);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.logo-secondary {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--primary-blue);
+.brand-mark {
+    display: block;
+    height: 40px;
+    width: auto;
 }
 
 /* Hero Section */
@@ -841,11 +815,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 }
 
 .footer-logo {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 8px;
+    height: 40px;
+    margin-bottom: 12px;
+    filter: brightness(0) invert(1);
 }
 
 .footer-tagline {
@@ -915,16 +887,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
         padding: 12px 0;
     }
     
-    .logo-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 0.65rem;
+    .brand-mark {
+        height: 32px;
     }
-    
-    .logo-secondary {
-        font-size: 0.75rem;
-    }
-    
+
     .btn {
         padding: 10px 20px;
         font-size: 0.85rem;

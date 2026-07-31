@@ -1,7 +1,14 @@
 [build]
-  publish = "."
+  publish = "dist"
   functions = "netlify/functions"
-  command = "echo 'no build step required'"
+  command = "npm run build"
+
+[dev]
+  command = "npm run vite:dev"
+  targetPort = 5173
+  publish = "dist"
+  functions = "netlify/functions"
+  autoLaunch = false
 
 [functions]
   node_bundler = "esbuild"

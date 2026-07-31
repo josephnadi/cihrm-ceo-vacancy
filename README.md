@@ -15,7 +15,7 @@ This site announces the CEO vacancy at CIHRM Ghana (Act 1020) and lets candidate
 
 ## Technology Stack
 
-- **Frontend**: Plain HTML5, CSS3, vanilla JavaScript (no build step)
+- **Frontend**: Plain HTML5, CSS3, vanilla JavaScript, bundled with [Vite](https://vite.dev/)
 - **Backend**: [Netlify Functions](https://docs.netlify.com/build/functions/overview/) (serverless)
 - **Storage**: Netlify Blobs (application records + uploaded CVs)
 - **Auth**: Signed JWT session cookie (`jsonwebtoken`) + bcrypt-hashed admin password (`bcryptjs`)
@@ -23,11 +23,15 @@ This site announces the CEO vacancy at CIHRM Ghana (Act 1020) and lets candidate
 ## Project Structure
 
 ```
-index.html, styles.css, script.js   Public marketing site + application form
-admin/                              Admin login page + applications dashboard
+index.html                          Public marketing site + application form (Vite entry)
+admin/index.html                    Admin login page (Vite entry)
+admin/dashboard.html                Applications dashboard (Vite entry)
+src/styles/                         main.css (public site) and admin.css (admin console)
+src/scripts/                        main.js (public site) and admin.js (admin console)
 netlify/functions/                  Serverless API (apply, admin login/logout, list/update applications, CV download)
 scripts/hash-password.js            Helper to generate an admin password hash
-netlify.toml                        Netlify build/functions configuration
+vite.config.js                      Vite multi-page build configuration
+netlify.toml                        Netlify build/functions/dev configuration
 ```
 
 ## Setup
@@ -59,14 +63,14 @@ netlify.toml                        Netlify build/functions configuration
 npm run dev
 ```
 
-This runs `netlify dev`, which serves the static site, emulates the Netlify Functions, and emulates Netlify Blobs locally so you can test the full flow (application submission, admin login, review) without touching production data. It opens on `http://localhost:8888` by default.
+This runs `netlify dev`, which starts the Vite dev server (hot module reload for `src/`), emulates the Netlify Functions, and emulates Netlify Blobs locally so you can test the full flow (application submission, admin login, review) without touching production data. It opens on `http://localhost:8888` by default.
 
 - Apply as a candidate: go to the homepage, scroll to "How to Apply", and submit the form.
 - Review as an admin: go to `/admin/`, log in with the credentials from your `.env`, then review/mark applications on the dashboard.
 
 ## Deployment
 
-Deploy to [Netlify](https://www.netlify.com/) as usual (connect the Git repo, or `netlify deploy`). Netlify auto-detects `netlify.toml`, bundles the functions in `netlify/functions/`, and provisions Netlify Blobs for the site automatically - no extra services to configure. Just make sure the three environment variables above are set in the Netlify UI before your first deploy.
+Deploy to [Netlify](https://www.netlify.com/) as usual (connect the Git repo, or `netlify deploy`). Netlify reads `netlify.toml`, runs `npm run build` (Vite, output to `dist/`), bundles the functions in `netlify/functions/`, and provisions Netlify Blobs for the site automatically - no extra services to configure. Just make sure the three environment variables above are set in the Netlify UI before your first deploy.
 
 ## Notes & Limits
 
