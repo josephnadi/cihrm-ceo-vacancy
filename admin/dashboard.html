@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Applications - CIHRM Ghana CEO Vacancy Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <div class="login-brand login-brand-row">
+                <div class="logo-icon">CIHRM</div>
+                <p>CEO Vacancy Applications</p>
+            </div>
+            <button id="logout-btn" class="btn btn-outline-dark">Log Out</button>
+        </div>
+    </header>
+    <main class="dashboard-wrap">
+        <div class="dashboard-summary" id="summary"></div>
+        <div class="table-card">
+            <div class="table-scroll">
+                <table class="applications-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Submitted</th>
+                            <th>CV</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="applications-body">
+                        <tr><td colspan="6" class="loading-row">Loading applications&hellip;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>

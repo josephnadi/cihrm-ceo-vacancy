@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
     initScrollReveal();
     initCountdown();
+    initApplicationForm();
 });
 
 /**
@@ -144,53 +145,51 @@ function initCountdown() {
 }
 
 /**
- * Copy email to clipboard functionality
+ * Application form submission
+ * Submits name, email and CV to the /api/apply serverless function
  */
-document.querySelectorAll('.email-cta').forEach(emailLink => {
-    emailLink.addEventListener('click', function(e) {
-        // Let the default mailto: behavior work
-        // But also show a subtle feedback
-        const email = this.querySelector('.email-address').textContent;
-        
-        // Create a temporary tooltip
-        const tooltip = document.createElement('span');
-        tooltip.textContent = 'Opening email client...';
-        tooltip.style.cssText = `
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-green);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            z-index: 10000;
-            animation: fadeInUp 0.3s ease;
-        `;
-        document.body.appendChild(tooltip);
-        
-        setTimeout(() => {
-            tooltip.remove();
-        }, 2500);
-    });
-});
+function initApplicationForm() {
+    const form = document.getElementById('application-form');
+    if (!form) return;
 
-// Add fade animation keyframes
-const fadeStyle = document.createElement('style');
-fadeStyle.textContent = `
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateX(-50%) translateY(10px);
+    const message = document.getElementById('form-message');
+    const submitBtn = form.querySelector('.form-submit');
+    const submitText = submitBtn.querySelector('.btn-text');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        message.textContent = '';
+        message.className = 'form-message';
+
+        const formData = new FormData(form);
+        submitBtn.disabled = true;
+        submitText.textContent = 'Submitting...';
+
+        try {
+            const response = await fetch('/api/apply', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok) {
+                message.textContent = data.message || 'Your application has been submitted successfully.';
+                message.classList.add('form-message-success');
+                form.reset();
+            } else {
+                message.textContent = data.error || 'Something went wrong. Please try again.';
+                message.classList.add('form-message-error');
+            }
+        } catch (err) {
+            message.textContent = 'Network error. Please check your connection and try again.';
+            message.classList.add('form-message-error');
+        } finally {
+            submitBtn.disabled = false;
+            submitText.textContent = 'Submit Application';
         }
-        to {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    }
-`;
-document.head.appendChild(fadeStyle);
+    });
+}
 
 // Performance: Disable complex animations on touch devices
 if (window.matchMedia('(pointer: coarse)').matches) {

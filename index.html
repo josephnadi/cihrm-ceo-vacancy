@@ -6,7 +6,7 @@
     <title>CEO Vacancy - CIHRM Ghana</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -216,12 +216,27 @@
                     <div class="cta-card">
                         <div class="cta-header">
                             <h3>Submit Your Application</h3>
-                            <p>Send your complete application package to:</p>
+                            <p>Fill in your details and upload your CV below.</p>
                         </div>
-                        <a href="mailto:ceoapplication@cihrmghana.org" class="email-cta">
-                            <span class="email-icon">✉</span>
-                            <span class="email-address">ceoapplication@cihrmghana.org</span>
-                        </a>
+                        <form id="application-form" class="application-form" novalidate>
+                            <div class="form-group">
+                                <label for="applicant-name">Full Name</label>
+                                <input type="text" id="applicant-name" name="name" placeholder="Your full name" maxlength="200" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-email">Email Address</label>
+                                <input type="email" id="applicant-email" name="email" placeholder="you@example.com" maxlength="200" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicant-cv">Upload CV</label>
+                                <input type="file" id="applicant-cv" name="cv" accept=".pdf,.doc,.docx" required>
+                                <span class="form-hint">PDF or Word document, max 4MB</span>
+                            </div>
+                            <button type="submit" class="btn btn-gold btn-large form-submit">
+                                <span class="btn-text">Submit Application</span>
+                            </button>
+                            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                        </form>
                         <div class="cta-deadline">
                             <span class="deadline-icon">⏰</span>
                             <div class="deadline-info">
