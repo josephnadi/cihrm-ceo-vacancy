@@ -1,27 +1,28 @@
 /* ========================================
    CIHRM Ghana CEO Vacancy Website
    Color Palette:
-   - Primary Green: #1a5f3f (Deep institutional green)
-   - Secondary Green: #2d8a5e (Medium green)
+   - Primary Blue: #1e3a8a (Deep institutional blue)
+   - Secondary Blue: #2563eb (Medium blue)
+   - Accent Blue: #3b82f6 (Light blue)
    - Accent Gold: #c9a227 (Premium gold)
    - Light Gold: #e8d5a3 (Light gold)
    - Dark Text: #1a1a1a
    - Gray Text: #4a4a4a
-   - Light Background: #f8f9f7
+   - Light Background: #f8f9fb
    ======================================== */
 
 /* CSS Variables */
 :root {
-    --primary-green: #1a5f3f;
-    --secondary-green: #2d8a5e;
-    --accent-green: #4aa876;
+    --primary-blue: #1e3a8a;
+    --secondary-blue: #2563eb;
+    --accent-blue: #3b82f6;
     --accent-gold: #c9a227;
     --light-gold: #e8d5a3;
     --dark-text: #1a1a1a;
     --gray-text: #4a4a4a;
     --light-gray: #6b6b6b;
-    --bg-light: #f8f9f7;
-    --bg-cream: #fafaf8;
+    --bg-light: #f8f9fb;
+    --bg-cream: #fafafc;
     --white: #ffffff;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
     --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -117,7 +118,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .btn-gold {
     background: linear-gradient(135deg, var(--accent-gold) 0%, #d4b43a 50%, var(--accent-gold) 100%);
-    color: var(--primary-green);
+    color: var(--primary-blue);
     font-weight: 700;
     padding: 16px 40px;
     font-size: 1.05rem;
@@ -177,7 +178,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .logo-icon {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
     color: var(--white);
     display: flex;
     align-items: center;
@@ -203,7 +204,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .logo-secondary {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--primary-green);
+    color: var(--primary-blue);
 }
 
 /* Hero Section */
@@ -213,7 +214,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-green) 0%, #0d3d28 50%, var(--primary-green) 100%);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #0f172a 50%, var(--primary-blue) 100%);
     overflow: hidden;
     padding: 120px 0 80px;
 }
@@ -360,7 +361,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .section-title {
     font-size: clamp(2rem, 4vw, 2.8rem);
-    color: var(--primary-green);
+    color: var(--primary-blue);
     max-width: 700px;
     margin: 0 auto;
 }
@@ -379,7 +380,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .about-lead {
     font-size: 1.25rem;
     font-weight: 500;
-    color: var(--primary-green);
+    color: var(--primary-blue);
     line-height: 1.6;
     margin-bottom: 20px;
 }
@@ -408,7 +409,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--primary-green);
+    color: var(--primary-blue);
     margin-bottom: 4px;
 }
 
@@ -432,7 +433,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 }
 
 .image-placeholder {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
     border-radius: 4px;
     padding: 60px 40px;
     text-align: center;
@@ -491,7 +492,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .detail-card.featured {
     grid-column: span 2;
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
     color: var(--white);
     border: none;
 }
@@ -535,7 +536,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .detail-card h3 {
     font-size: 1.4rem;
-    color: var(--primary-green);
+    color: var(--primary-blue);
 }
 
 .responsibility-list {
@@ -585,14 +586,14 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--secondary-green);
+    color: var(--secondary-blue);
     font-weight: 700;
 }
 
 /* Application Section */
 .application {
     padding: 100px 0;
-    background: linear-gradient(135deg, var(--primary-green) 0%, #0d3d28 100%);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #0f172a 100%);
     position: relative;
     overflow: hidden;
 }
@@ -649,7 +650,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     height: 48px;
     min-width: 48px;
     background: var(--accent-gold);
-    color: var(--primary-green);
+    color: var(--primary-blue);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -724,7 +725,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--primary-green);
+    color: var(--primary-blue);
     word-break: break-all;
 }
 
@@ -774,7 +775,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 /* Footer */
 .footer {
-    background: #0f2e1f;
+    background: #0f172a;
     padding: 60px 0 0;
     color: rgba(255, 255, 255, 0.8);
 }
