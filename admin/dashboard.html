@@ -44,7 +44,7 @@
                         <tr>
                             <th>Applicant</th>
                             <th>Submitted</th>
-                            <th>CV</th>
+                            <th>Documents</th>
                             <th>Status</th>
                             <th><span class="sr-only">Action</span></th>
                         </tr>
@@ -69,12 +69,29 @@
                 </div>
                 <button type="button" class="cv-modal-close" id="cv-modal-close" aria-label="Close preview">&times;</button>
             </div>
+            <div class="cv-modal-tabs" id="cv-modal-tabs">
+                <button type="button" class="cv-modal-tab" data-doc="letter">Application Letter</button>
+                <button type="button" class="cv-modal-tab" data-doc="cv">CV / Resume</button>
+                <button type="button" class="cv-modal-tab" data-doc="vision">Vision Statement</button>
+            </div>
             <div class="cv-modal-body">
-                <iframe id="cv-modal-frame" class="cv-modal-frame" title="CV preview" hidden></iframe>
+                <iframe id="cv-modal-frame" class="cv-modal-frame" title="Document preview" hidden></iframe>
                 <div id="cv-modal-fallback" class="cv-modal-fallback" hidden>
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                     <p class="cv-modal-filename" id="cv-modal-filename"></p>
-                    <p>Preview isn't available for this file type. Download it to view the full CV.</p>
+                    <p id="cv-modal-fallback-message">Preview isn't available for this file type. Download it to view the full document.</p>
+                </div>
+            </div>
+            <div class="cv-modal-referees" id="cv-modal-referees">
+                <div class="referee-block">
+                    <span class="referee-label">Referee 1 &middot; Work-related</span>
+                    <span class="referee-name" id="referee1-name-out"></span>
+                    <a class="referee-email" id="referee1-email-out"></a>
+                </div>
+                <div class="referee-block">
+                    <span class="referee-label">Referee 2 &middot; Academic</span>
+                    <span class="referee-name" id="referee2-name-out"></span>
+                    <a class="referee-email" id="referee2-email-out"></a>
                 </div>
             </div>
             <div class="cv-modal-footer">

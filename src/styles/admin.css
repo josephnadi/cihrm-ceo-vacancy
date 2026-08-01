@@ -776,6 +776,39 @@ body.modal-open {
     color: var(--primary-blue);
 }
 
+.cv-modal-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 24px 0;
+    border-bottom: 1px solid rgba(10, 27, 74, 0.08);
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.cv-modal-tab {
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: var(--transition);
+}
+
+.cv-modal-tab:hover {
+    color: var(--primary-blue);
+}
+
+.cv-modal-tab.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--accent-gold);
+}
+
 .cv-modal-body {
     flex: 1;
     min-height: 0;
@@ -809,6 +842,49 @@ body.modal-open {
     color: var(--dark-text);
 }
 
+.cv-modal-referees {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px 24px;
+    border-top: 1px solid rgba(10, 27, 74, 0.08);
+    flex-shrink: 0;
+}
+
+.referee-block {
+    display: grid;
+    gap: 2px;
+}
+
+.referee-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent-gold);
+}
+
+.referee-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.referee-email {
+    font-size: 0.82rem;
+    color: var(--secondary-blue);
+}
+
+.referee-email:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .cv-modal-referees {
+        grid-template-columns: 1fr;
+    }
+}
+
 .cv-modal-footer {
     display: flex;
     align-items: center;
@@ -831,6 +907,12 @@ body.modal-open {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+}
+
+.cv-modal-download.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
 }
 
 @media (max-width: 640px) {

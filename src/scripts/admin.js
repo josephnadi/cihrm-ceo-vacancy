@@ -166,7 +166,7 @@ function renderTable(applications, emptyMessage) {
                 </div>
             </td>
             <td data-label="Submitted">${escapeHtml(submitted)}</td>
-            <td data-label="CV">
+            <td data-label="Documents">
                 <button type="button" class="cv-link cv-preview-btn" data-id="${escapeHtml(application.id)}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     Preview
@@ -212,38 +212,101 @@ function applySearch() {
     renderTable(filtered, 'No applications match your search.');
 }
 
-function renderModalContent(application) {
-    const modal = document.getElementById('cv-modal');
-    if (!modal) return;
+const DOCUMENT_TYPES = {
+    letter: { label: 'application letter', endpoint: 'letter', filenameKey: 'applicationLetterFilename' },
+    cv: { label: 'CV', endpoint: 'cv', filenameKey: 'cvFilename' },
+    vision: { label: 'vision statement', endpoint: 'vision', filenameKey: 'visionStatementFilename' }
+};
 
+function renderModalDocument(application, docType) {
+    const modal = document.getElementById('cv-modal');
     const frame = document.getElementById('cv-modal-frame');
     const fallback = document.getElementById('cv-modal-fallback');
-    const title = document.getElementById('cv-modal-title');
-    const subtitle = document.getElementById('cv-modal-subtitle');
     const filename = document.getElementById('cv-modal-filename');
-    const statusBadge = document.getElementById('cv-modal-status');
-    const toggleBtn = document.getElementById('cv-modal-toggle');
+    const fallbackMessage = document.getElementById('cv-modal-fallback-message');
     const downloadLink = document.getElementById('cv-modal-download');
+    const docMeta = DOCUMENT_TYPES[docType];
 
-    modal.dataset.currentId = application.id;
-    title.textContent = application.name;
-    subtitle.textContent = application.email;
+    modal.dataset.currentDoc = docType;
 
-    const cvUrl = `/api/admin/cv/${encodeURIComponent(application.id)}`;
-    downloadLink.href = cvUrl;
-    downloadLink.setAttribute('download', application.cvFilename || '');
+    document.querySelectorAll('.cv-modal-tab').forEach(function(tab) {
+        tab.classList.toggle('active', tab.dataset.doc === docType);
+    });
 
-    if (getFileExtension(application.cvFilename) === '.pdf') {
-        if (frame.src !== window.location.origin + cvUrl) {
-            frame.src = cvUrl;
+    const docFilename = application[docMeta.filenameKey];
+
+    if (!docFilename) {
+        frame.hidden = true;
+        frame.src = '';
+        fallback.hidden = false;
+        filename.textContent = '';
+        fallbackMessage.textContent = `No ${docMeta.label} was submitted for this application.`;
+        downloadLink.classList.add('is-disabled');
+        downloadLink.removeAttribute('href');
+        return;
+    }
+
+    downloadLink.classList.remove('is-disabled');
+    const docUrl = `/api/admin/${docMeta.endpoint}/${encodeURIComponent(application.id)}`;
+    downloadLink.href = docUrl;
+    downloadLink.setAttribute('download', docFilename);
+
+    if (getFileExtension(docFilename) === '.pdf') {
+        if (frame.src !== window.location.origin + docUrl) {
+            frame.src = docUrl;
         }
         frame.hidden = false;
         fallback.hidden = true;
     } else {
         frame.hidden = true;
+        frame.src = '';
         fallback.hidden = false;
-        filename.textContent = application.cvFilename || 'CV file';
+        filename.textContent = docFilename;
+        fallbackMessage.textContent = "Preview isn't available for this file type. Download it to view the full document.";
     }
+}
+
+function renderRefereeInfo(application) {
+    const referees = application.referees || {};
+    const workRef = referees.workRelated || {};
+    const academicRef = referees.academic || {};
+
+    const r1Name = document.getElementById('referee1-name-out');
+    const r1Email = document.getElementById('referee1-email-out');
+    const r2Name = document.getElementById('referee2-name-out');
+    const r2Email = document.getElementById('referee2-email-out');
+
+    r1Name.textContent = workRef.name || 'Not provided';
+    if (workRef.email) {
+        r1Email.textContent = workRef.email;
+        r1Email.href = `mailto:${workRef.email}`;
+        r1Email.hidden = false;
+    } else {
+        r1Email.hidden = true;
+    }
+
+    r2Name.textContent = academicRef.name || 'Not provided';
+    if (academicRef.email) {
+        r2Email.textContent = academicRef.email;
+        r2Email.href = `mailto:${academicRef.email}`;
+        r2Email.hidden = false;
+    } else {
+        r2Email.hidden = true;
+    }
+}
+
+function renderModalContent(application, docType) {
+    const modal = document.getElementById('cv-modal');
+    if (!modal) return;
+
+    const title = document.getElementById('cv-modal-title');
+    const subtitle = document.getElementById('cv-modal-subtitle');
+    const statusBadge = document.getElementById('cv-modal-status');
+    const toggleBtn = document.getElementById('cv-modal-toggle');
+
+    modal.dataset.currentId = application.id;
+    title.textContent = application.name;
+    subtitle.textContent = application.email;
 
     statusBadge.textContent = application.reviewed ? 'Reviewed' : 'Pending';
     statusBadge.className = `status-badge ${application.reviewed ? 'status-reviewed' : 'status-pending'}`;
@@ -253,6 +316,9 @@ function renderModalContent(application) {
     toggleBtn.onclick = function() {
         toggleReview(application.id, !application.reviewed, toggleBtn);
     };
+
+    renderRefereeInfo(application);
+    renderModalDocument(application, docType || modal.dataset.currentDoc || 'letter');
 }
 
 function openCvPreview(id) {
@@ -260,7 +326,7 @@ function openCvPreview(id) {
     if (!application) return;
 
     const modal = document.getElementById('cv-modal');
-    renderModalContent(application);
+    renderModalContent(application, 'letter');
     modal.hidden = false;
     document.body.classList.add('modal-open');
 }
@@ -271,6 +337,7 @@ function closeCvPreview() {
 
     modal.hidden = true;
     delete modal.dataset.currentId;
+    delete modal.dataset.currentDoc;
     document.getElementById('cv-modal-frame').src = '';
     document.body.classList.remove('modal-open');
 }
@@ -283,6 +350,15 @@ function initCvModal() {
     document.getElementById('cv-modal-backdrop').addEventListener('click', closeCvPreview);
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && !modal.hidden) closeCvPreview();
+    });
+
+    document.querySelectorAll('.cv-modal-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            const id = modal.dataset.currentId;
+            const application = allApplications.find(a => a.id === id);
+            if (!application) return;
+            renderModalDocument(application, tab.dataset.doc);
+        });
     });
 }
 

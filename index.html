@@ -175,60 +175,106 @@
         </div>
     </section>
 
-    <!-- Application Section -->
+    <!-- How to Apply Section -->
+    <section class="how-to-apply" id="how-to-apply">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">How to Apply</span>
+                <h2 class="section-title">Ready to Lead?</h2>
+            </div>
+            <p class="application-lead">Join Ghana's premier HR professional body and make a lasting impact on the HR profession in Ghana.</p>
+
+            <div class="application-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Prepare Your Documents</h4>
+                        <p>Application letter, CV/resume, vision statement</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Provide References</h4>
+                        <p>Two referees (one work-related, one academic)</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Submit Application</h4>
+                        <p>Fill out the form below with your details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
     <section class="application" id="apply">
         <div class="container">
             <div class="application-content">
-                <div class="application-info">
-                    <span class="section-label light">How to Apply</span>
-                    <h2 class="section-title light">Ready to Lead?</h2>
-                    <p class="application-lead">Join Ghana's premier HR professional body and make a lasting impact on the HR profession in Ghana.</p>
-                    
-                    <div class="application-steps">
-                        <div class="step">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h4>Prepare Your Documents</h4>
-                                <p>Application letter, CV/resume, vision statement</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h4>Provide References</h4>
-                                <p>Two referees (one work-related, one academic)</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <div class="step-number">3</div>
-                            <div class="step-content">
-                                <h4>Submit Application</h4>
-                                <p>Email all documents to the address below</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
                 <div class="application-cta">
                     <div class="cta-card">
                         <div class="cta-header">
                             <h3>Submit Your Application</h3>
-                            <p>Fill in your details and upload your CV below.</p>
+                            <p>Fill in your details, documents, and referees below.</p>
                         </div>
                         <form id="application-form" class="application-form" novalidate>
-                            <div class="form-group">
-                                <label for="applicant-name">Full Name</label>
-                                <input type="text" id="applicant-name" name="name" placeholder="Your full name" maxlength="200" required>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="applicant-name">Full Name</label>
+                                    <input type="text" id="applicant-name" name="name" placeholder="Your full name" maxlength="200" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="applicant-email">Email Address</label>
+                                    <input type="email" id="applicant-email" name="email" placeholder="you@example.com" maxlength="200" required>
+                                </div>
+                            </div>
+
+                            <div class="form-section-label">Documents</div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="applicant-letter">Application Letter</label>
+                                    <input type="file" id="applicant-letter" name="applicationLetter" accept=".pdf,.doc,.docx" required>
+                                    <span class="form-hint">PDF or Word, max 4MB</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="applicant-cv">CV / Resume</label>
+                                    <input type="file" id="applicant-cv" name="cv" accept=".pdf,.doc,.docx" required>
+                                    <span class="form-hint">PDF or Word, max 4MB</span>
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label for="applicant-email">Email Address</label>
-                                <input type="email" id="applicant-email" name="email" placeholder="you@example.com" maxlength="200" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="applicant-cv">Upload CV</label>
-                                <input type="file" id="applicant-cv" name="cv" accept=".pdf,.doc,.docx" required>
+                                <label for="applicant-vision">Vision Statement for the Institute</label>
+                                <input type="file" id="applicant-vision" name="visionStatement" accept=".pdf,.doc,.docx" required>
                                 <span class="form-hint">PDF or Word document, max 4MB</span>
                             </div>
+
+                            <div class="form-section-label">Referees</div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="referee1-name">Referee 1 Name <span class="form-sublabel">(work-related)</span></label>
+                                    <input type="text" id="referee1-name" name="referee1Name" placeholder="Full name" maxlength="200" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="referee1-email">Referee 1 Email</label>
+                                    <input type="email" id="referee1-email" name="referee1Email" placeholder="referee@example.com" maxlength="200" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="referee2-name">Referee 2 Name <span class="form-sublabel">(academic)</span></label>
+                                    <input type="text" id="referee2-name" name="referee2Name" placeholder="Full name" maxlength="200" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="referee2-email">Referee 2 Email</label>
+                                    <input type="email" id="referee2-email" name="referee2Email" placeholder="referee@example.com" maxlength="200" required>
+                                </div>
+                            </div>
+
                             <button type="submit" class="btn btn-gold btn-large form-submit">
                                 <span class="btn-text">Submit Application</span>
                             </button>

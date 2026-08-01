@@ -193,7 +193,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, #0d1326 50%, var(--primary-blue) 100%);
+    background: var(--primary-blue);
     overflow: hidden;
     padding: 120px 0 80px;
 }
@@ -569,53 +569,25 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     font-weight: 700;
 }
 
-/* Application Section */
-.application {
+/* How to Apply Section */
+.how-to-apply {
     padding: 100px 0;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, #0d1326 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-.application::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: 
-        radial-gradient(circle at 10% 20%, rgba(210, 154, 42, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
-    pointer-events: none;
-}
-
-.application-content {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 60px;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-}
-
-.application-info .section-label.light,
-.application-info .section-title.light {
-    text-align: left;
-}
-
-.application-info .section-label.light::after {
-    left: 0;
-    transform: none;
+    background: var(--bg-light);
 }
 
 .application-lead {
     font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.9);
-    margin: 24px 0 40px;
+    color: var(--gray-text);
     line-height: 1.7;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
 }
 
 .application-steps {
     display: grid;
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
 }
 
 .step {
@@ -641,18 +613,45 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .step-content h4 {
     font-size: 1.1rem;
-    color: var(--white);
+    color: var(--primary-blue);
     margin-bottom: 6px;
 }
 
 .step-content p {
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--gray-text);
     line-height: 1.5;
+}
+
+/* Application Form Section */
+.application {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #0d1326 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.application::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(210, 154, 42, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.application-content {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
 }
 
 .application-cta {
     position: relative;
+    width: 100%;
+    max-width: 640px;
 }
 
 .cta-card {
@@ -774,6 +773,33 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     color: rgba(255, 255, 255, 0.6);
 }
 
+.form-section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+}
+
+.form-sublabel {
+    text-transform: none;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.application-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 640px) {
+    .application-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
 .form-submit {
     width: 100%;
     margin-top: 4px;
@@ -867,11 +893,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
         margin: 0 auto;
     }
     
-    .application-content {
+    .application-steps {
         grid-template-columns: 1fr;
-        gap: 40px;
     }
-    
+
     .details-grid {
         grid-template-columns: 1fr;
     }
@@ -928,7 +953,15 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     .about {
         padding: 60px 0;
     }
-    
+
+    .how-to-apply {
+        padding: 60px 0;
+    }
+
+    .application-lead {
+        margin-bottom: 30px;
+    }
+
     .about-stats {
         grid-template-columns: 1fr;
         gap: 16px;
